@@ -53,7 +53,7 @@
 
 | Mode | Purpose |
 |---|---|
-| **Learner Mode** | No-account-required guided learning paths, interactive visualizations, quizzes, practical challenges, XP, and offline progress tracking. |
+| **Learner Mode** | Authenticated guided learning paths, interactive visualizations, quizzes, practical challenges, XP, and offline progress caching. |
 | **Compute Studio** | Hardware & GPU detection, runtime setup and benchmarking, dataset management, training job lifecycle, live metrics, and model export via the local Python agent. |
 | **Visual ML Studio** *(future)* | Drag-and-drop model architecture builder, visual preprocessing pipelines, experiment comparison, and deployment workflows. |
 
@@ -65,7 +65,7 @@
 - **Local Python Agent:** Securely pairs with the web/desktop app to detect CPU, RAM, GPUs, and ML frameworks and run real training jobs locally.
 - **Real ML Training:** Dataset upload/inspection/validation, preprocessing, scikit-learn and PyTorch execution, live metrics/logs, evaluation, and model export.
 - **Cross-Platform Desktop:** Planned Tauri 2 desktop app bundling the Python agent as a sidecar.
-- **Optional Cloud Sync & Compute:** FastAPI + PostgreSQL backend for optional account sync and cloud compute provider integrations.
+- **Authentication, Cloud Sync & Compute:** FastAPI + PostgreSQL backend for required account login, progress synchronization, and optional cloud compute provider integrations.
 
 ## Architecture
 
