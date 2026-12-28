@@ -1,0 +1,101 @@
+{
+  "$defs": {
+    "LessonType": {
+      "description": "Kind of learning unit inside a module.",
+      "enum": [
+        "concept",
+        "experiment",
+        "quiz",
+        "challenge"
+      ],
+      "title": "LessonType",
+      "type": "string"
+    }
+  },
+  "description": "Full lesson record including MDX content location and prerequisites.",
+  "properties": {
+    "id": {
+      "description": "Unique lesson slug/ID.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "type": {
+      "$ref": "#/$defs/LessonType",
+      "default": "concept"
+    },
+    "order": {
+      "description": "Display order within the module.",
+      "minimum": 0,
+      "title": "Order",
+      "type": "integer"
+    },
+    "estimated_minutes": {
+      "description": "Estimated reading/activity time.",
+      "exclusiveMinimum": 0,
+      "title": "Estimated Minutes",
+      "type": "integer"
+    },
+    "xp_reward": {
+      "default": 25,
+      "description": "XP earned on completion.",
+      "minimum": 0,
+      "title": "Xp Reward",
+      "type": "integer"
+    },
+    "course_id": {
+      "minLength": 1,
+      "title": "Course Id",
+      "type": "string"
+    },
+    "module_id": {
+      "minLength": 1,
+      "title": "Module Id",
+      "type": "string"
+    },
+    "summary": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Summary",
+      "type": "string"
+    },
+    "content_path": {
+      "description": "Relative path to the MDX file.",
+      "minLength": 1,
+      "title": "Content Path",
+      "type": "string"
+    },
+    "prerequisites": {
+      "description": "Required lesson IDs.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Prerequisites",
+      "type": "array"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "order",
+    "estimated_minutes",
+    "course_id",
+    "module_id",
+    "content_path"
+  ],
+  "title": "Lesson",
+  "type": "object"
+}

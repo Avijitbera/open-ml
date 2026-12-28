@@ -1,0 +1,25 @@
+{
+  "additionalProperties": false,
+  "description": "Payload for POST /auth/login.",
+  "properties": {
+    "email": {
+      "description": "Registered email address.",
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+    },
+    "password": {
+      "description": "Account password.",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Password",
+      "type": "string"
+    }
+  },
+  "required": [
+    "email",
+    "password"
+  ],
+  "title": "LoginRequest",
+  "type": "object"
+}

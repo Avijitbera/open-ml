@@ -1,0 +1,989 @@
+{
+  "User": {
+    "$defs": {
+      "UserRole": {
+        "description": "Role assigned to an Open ML account.",
+        "enum": [
+          "learner",
+          "educator",
+          "admin"
+        ],
+        "title": "UserRole",
+        "type": "string"
+      }
+    },
+    "description": "Public representation of an authenticated user.",
+    "properties": {
+      "id": {
+        "description": "Unique user identifier (UUID).",
+        "title": "Id",
+        "type": "string"
+      },
+      "name": {
+        "description": "Display name.",
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Name",
+        "type": "string"
+      },
+      "email": {
+        "description": "Primary email address.",
+        "format": "email",
+        "title": "Email",
+        "type": "string"
+      },
+      "role": {
+        "$ref": "#/$defs/UserRole",
+        "default": "learner",
+        "description": "Account role."
+      },
+      "is_active": {
+        "default": true,
+        "description": "Whether the account is active.",
+        "title": "Is Active",
+        "type": "boolean"
+      },
+      "created_at": {
+        "description": "Account creation timestamp (UTC).",
+        "format": "date-time",
+        "title": "Created At",
+        "type": "string"
+      },
+      "updated_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Last account update timestamp (UTC).",
+        "title": "Updated At"
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "email",
+      "created_at"
+    ],
+    "title": "User",
+    "type": "object"
+  },
+  "RegisterRequest": {
+    "additionalProperties": false,
+    "description": "Payload for POST /auth/register.",
+    "properties": {
+      "name": {
+        "description": "Full name.",
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Name",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address.",
+        "format": "email",
+        "title": "Email",
+        "type": "string"
+      },
+      "password": {
+        "description": "Plaintext password (min 8 chars).",
+        "maxLength": 128,
+        "minLength": 8,
+        "title": "Password",
+        "type": "string"
+      }
+    },
+    "required": [
+      "name",
+      "email",
+      "password"
+    ],
+    "title": "RegisterRequest",
+    "type": "object"
+  },
+  "LoginRequest": {
+    "additionalProperties": false,
+    "description": "Payload for POST /auth/login.",
+    "properties": {
+      "email": {
+        "description": "Registered email address.",
+        "format": "email",
+        "title": "Email",
+        "type": "string"
+      },
+      "password": {
+        "description": "Account password.",
+        "maxLength": 128,
+        "minLength": 1,
+        "title": "Password",
+        "type": "string"
+      }
+    },
+    "required": [
+      "email",
+      "password"
+    ],
+    "title": "LoginRequest",
+    "type": "object"
+  },
+  "RefreshTokenRequest": {
+    "additionalProperties": false,
+    "description": "Payload for POST /auth/refresh.",
+    "properties": {
+      "refresh_token": {
+        "description": "Valid refresh token.",
+        "minLength": 1,
+        "title": "Refresh Token",
+        "type": "string"
+      }
+    },
+    "required": [
+      "refresh_token"
+    ],
+    "title": "RefreshTokenRequest",
+    "type": "object"
+  },
+  "TokenResponse": {
+    "description": "Access/refresh token pair returned by auth endpoints.",
+    "properties": {
+      "access_token": {
+        "description": "Short-lived bearer access token.",
+        "title": "Access Token",
+        "type": "string"
+      },
+      "refresh_token": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Refresh token if issued.",
+        "title": "Refresh Token"
+      },
+      "token_type": {
+        "default": "bearer",
+        "description": "Token scheme.",
+        "title": "Token Type",
+        "type": "string"
+      },
+      "expires_in": {
+        "description": "Access token lifetime in seconds.",
+        "exclusiveMinimum": 0,
+        "title": "Expires In",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "access_token",
+      "expires_in"
+    ],
+    "title": "TokenResponse",
+    "type": "object"
+  },
+  "AuthResponse": {
+    "$defs": {
+      "TokenResponse": {
+        "description": "Access/refresh token pair returned by auth endpoints.",
+        "properties": {
+          "access_token": {
+            "description": "Short-lived bearer access token.",
+            "title": "Access Token",
+            "type": "string"
+          },
+          "refresh_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Refresh token if issued.",
+            "title": "Refresh Token"
+          },
+          "token_type": {
+            "default": "bearer",
+            "description": "Token scheme.",
+            "title": "Token Type",
+            "type": "string"
+          },
+          "expires_in": {
+            "description": "Access token lifetime in seconds.",
+            "exclusiveMinimum": 0,
+            "title": "Expires In",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "access_token",
+          "expires_in"
+        ],
+        "title": "TokenResponse",
+        "type": "object"
+      },
+      "User": {
+        "description": "Public representation of an authenticated user.",
+        "properties": {
+          "id": {
+            "description": "Unique user identifier (UUID).",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name.",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "email": {
+            "description": "Primary email address.",
+            "format": "email",
+            "title": "Email",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/$defs/UserRole",
+            "default": "learner",
+            "description": "Account role."
+          },
+          "is_active": {
+            "default": true,
+            "description": "Whether the account is active.",
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "created_at": {
+            "description": "Account creation timestamp (UTC).",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Last account update timestamp (UTC).",
+            "title": "Updated At"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "created_at"
+        ],
+        "title": "User",
+        "type": "object"
+      },
+      "UserRole": {
+        "description": "Role assigned to an Open ML account.",
+        "enum": [
+          "learner",
+          "educator",
+          "admin"
+        ],
+        "title": "UserRole",
+        "type": "string"
+      }
+    },
+    "description": "Combined user profile and token response for login/register.",
+    "properties": {
+      "user": {
+        "$ref": "#/$defs/User"
+      },
+      "tokens": {
+        "$ref": "#/$defs/TokenResponse"
+      }
+    },
+    "required": [
+      "user",
+      "tokens"
+    ],
+    "title": "AuthResponse",
+    "type": "object"
+  },
+  "LessonSummary": {
+    "$defs": {
+      "LessonType": {
+        "description": "Kind of learning unit inside a module.",
+        "enum": [
+          "concept",
+          "experiment",
+          "quiz",
+          "challenge"
+        ],
+        "title": "LessonType",
+        "type": "string"
+      }
+    },
+    "description": "Lightweight lesson metadata used in navigation and manifests.",
+    "properties": {
+      "id": {
+        "description": "Unique lesson slug/ID.",
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "type": {
+        "$ref": "#/$defs/LessonType",
+        "default": "concept"
+      },
+      "order": {
+        "description": "Display order within the module.",
+        "minimum": 0,
+        "title": "Order",
+        "type": "integer"
+      },
+      "estimated_minutes": {
+        "description": "Estimated reading/activity time.",
+        "exclusiveMinimum": 0,
+        "title": "Estimated Minutes",
+        "type": "integer"
+      },
+      "xp_reward": {
+        "default": 25,
+        "description": "XP earned on completion.",
+        "minimum": 0,
+        "title": "Xp Reward",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "order",
+      "estimated_minutes"
+    ],
+    "title": "LessonSummary",
+    "type": "object"
+  },
+  "Lesson": {
+    "$defs": {
+      "LessonType": {
+        "description": "Kind of learning unit inside a module.",
+        "enum": [
+          "concept",
+          "experiment",
+          "quiz",
+          "challenge"
+        ],
+        "title": "LessonType",
+        "type": "string"
+      }
+    },
+    "description": "Full lesson record including MDX content location and prerequisites.",
+    "properties": {
+      "id": {
+        "description": "Unique lesson slug/ID.",
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "type": {
+        "$ref": "#/$defs/LessonType",
+        "default": "concept"
+      },
+      "order": {
+        "description": "Display order within the module.",
+        "minimum": 0,
+        "title": "Order",
+        "type": "integer"
+      },
+      "estimated_minutes": {
+        "description": "Estimated reading/activity time.",
+        "exclusiveMinimum": 0,
+        "title": "Estimated Minutes",
+        "type": "integer"
+      },
+      "xp_reward": {
+        "default": 25,
+        "description": "XP earned on completion.",
+        "minimum": 0,
+        "title": "Xp Reward",
+        "type": "integer"
+      },
+      "course_id": {
+        "minLength": 1,
+        "title": "Course Id",
+        "type": "string"
+      },
+      "module_id": {
+        "minLength": 1,
+        "title": "Module Id",
+        "type": "string"
+      },
+      "summary": {
+        "default": "",
+        "maxLength": 500,
+        "title": "Summary",
+        "type": "string"
+      },
+      "content_path": {
+        "description": "Relative path to the MDX file.",
+        "minLength": 1,
+        "title": "Content Path",
+        "type": "string"
+      },
+      "prerequisites": {
+        "description": "Required lesson IDs.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Prerequisites",
+        "type": "array"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "order",
+      "estimated_minutes",
+      "course_id",
+      "module_id",
+      "content_path"
+    ],
+    "title": "Lesson",
+    "type": "object"
+  },
+  "Module": {
+    "$defs": {
+      "LessonSummary": {
+        "description": "Lightweight lesson metadata used in navigation and manifests.",
+        "properties": {
+          "id": {
+            "description": "Unique lesson slug/ID.",
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/$defs/LessonType",
+            "default": "concept"
+          },
+          "order": {
+            "description": "Display order within the module.",
+            "minimum": 0,
+            "title": "Order",
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "description": "Estimated reading/activity time.",
+            "exclusiveMinimum": 0,
+            "title": "Estimated Minutes",
+            "type": "integer"
+          },
+          "xp_reward": {
+            "default": 25,
+            "description": "XP earned on completion.",
+            "minimum": 0,
+            "title": "Xp Reward",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "order",
+          "estimated_minutes"
+        ],
+        "title": "LessonSummary",
+        "type": "object"
+      },
+      "LessonType": {
+        "description": "Kind of learning unit inside a module.",
+        "enum": [
+          "concept",
+          "experiment",
+          "quiz",
+          "challenge"
+        ],
+        "title": "LessonType",
+        "type": "string"
+      }
+    },
+    "description": "A grouped set of lessons within a course.",
+    "properties": {
+      "id": {
+        "description": "Unique module slug/ID.",
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "description": {
+        "default": "",
+        "maxLength": 500,
+        "title": "Description",
+        "type": "string"
+      },
+      "order": {
+        "description": "Display order within the course.",
+        "minimum": 0,
+        "title": "Order",
+        "type": "integer"
+      },
+      "lessons": {
+        "items": {
+          "$ref": "#/$defs/LessonSummary"
+        },
+        "title": "Lessons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "order"
+    ],
+    "title": "Module",
+    "type": "object"
+  },
+  "CourseSummary": {
+    "$defs": {
+      "DifficultyLevel": {
+        "description": "Difficulty rating for courses and lessons.",
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced"
+        ],
+        "title": "DifficultyLevel",
+        "type": "string"
+      }
+    },
+    "description": "Course card metadata used in the course catalog.",
+    "properties": {
+      "id": {
+        "description": "Unique course slug/ID.",
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "slug": {
+        "description": "URL-friendly course slug.",
+        "minLength": 1,
+        "title": "Slug",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "description": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "title": "Description",
+        "type": "string"
+      },
+      "difficulty": {
+        "$ref": "#/$defs/DifficultyLevel",
+        "default": "beginner"
+      },
+      "category": {
+        "description": "Top-level curriculum category.",
+        "minLength": 1,
+        "title": "Category",
+        "type": "string"
+      },
+      "estimated_hours": {
+        "description": "Estimated completion time in hours.",
+        "exclusiveMinimum": 0,
+        "title": "Estimated Hours",
+        "type": "number"
+      },
+      "module_count": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Module Count",
+        "type": "integer"
+      },
+      "lesson_count": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Lesson Count",
+        "type": "integer"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "slug",
+      "title",
+      "description",
+      "category",
+      "estimated_hours"
+    ],
+    "title": "CourseSummary",
+    "type": "object"
+  },
+  "Course": {
+    "$defs": {
+      "DifficultyLevel": {
+        "description": "Difficulty rating for courses and lessons.",
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced"
+        ],
+        "title": "DifficultyLevel",
+        "type": "string"
+      },
+      "LessonSummary": {
+        "description": "Lightweight lesson metadata used in navigation and manifests.",
+        "properties": {
+          "id": {
+            "description": "Unique lesson slug/ID.",
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/$defs/LessonType",
+            "default": "concept"
+          },
+          "order": {
+            "description": "Display order within the module.",
+            "minimum": 0,
+            "title": "Order",
+            "type": "integer"
+          },
+          "estimated_minutes": {
+            "description": "Estimated reading/activity time.",
+            "exclusiveMinimum": 0,
+            "title": "Estimated Minutes",
+            "type": "integer"
+          },
+          "xp_reward": {
+            "default": 25,
+            "description": "XP earned on completion.",
+            "minimum": 0,
+            "title": "Xp Reward",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "order",
+          "estimated_minutes"
+        ],
+        "title": "LessonSummary",
+        "type": "object"
+      },
+      "LessonType": {
+        "description": "Kind of learning unit inside a module.",
+        "enum": [
+          "concept",
+          "experiment",
+          "quiz",
+          "challenge"
+        ],
+        "title": "LessonType",
+        "type": "string"
+      },
+      "Module": {
+        "description": "A grouped set of lessons within a course.",
+        "properties": {
+          "id": {
+            "description": "Unique module slug/ID.",
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "maxLength": 500,
+            "title": "Description",
+            "type": "string"
+          },
+          "order": {
+            "description": "Display order within the course.",
+            "minimum": 0,
+            "title": "Order",
+            "type": "integer"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/$defs/LessonSummary"
+            },
+            "title": "Lessons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "order"
+        ],
+        "title": "Module",
+        "type": "object"
+      }
+    },
+    "description": "Full course definition including ordered modules.",
+    "properties": {
+      "id": {
+        "description": "Unique course slug/ID.",
+        "minLength": 1,
+        "title": "Id",
+        "type": "string"
+      },
+      "slug": {
+        "description": "URL-friendly course slug.",
+        "minLength": 1,
+        "title": "Slug",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 200,
+        "minLength": 1,
+        "title": "Title",
+        "type": "string"
+      },
+      "description": {
+        "maxLength": 1000,
+        "minLength": 1,
+        "title": "Description",
+        "type": "string"
+      },
+      "difficulty": {
+        "$ref": "#/$defs/DifficultyLevel",
+        "default": "beginner"
+      },
+      "category": {
+        "description": "Top-level curriculum category.",
+        "minLength": 1,
+        "title": "Category",
+        "type": "string"
+      },
+      "estimated_hours": {
+        "description": "Estimated completion time in hours.",
+        "exclusiveMinimum": 0,
+        "title": "Estimated Hours",
+        "type": "number"
+      },
+      "module_count": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Module Count",
+        "type": "integer"
+      },
+      "lesson_count": {
+        "default": 0,
+        "minimum": 0,
+        "title": "Lesson Count",
+        "type": "integer"
+      },
+      "tags": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Tags",
+        "type": "array"
+      },
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "prerequisites": {
+        "description": "Required course IDs.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Prerequisites",
+        "type": "array"
+      },
+      "modules": {
+        "items": {
+          "$ref": "#/$defs/Module"
+        },
+        "title": "Modules",
+        "type": "array"
+      }
+    },
+    "required": [
+      "id",
+      "slug",
+      "title",
+      "description",
+      "category",
+      "estimated_hours"
+    ],
+    "title": "Course",
+    "type": "object"
+  },
+  "CurriculumManifest": {
+    "$defs": {
+      "CourseSummary": {
+        "description": "Course card metadata used in the course catalog.",
+        "properties": {
+          "id": {
+            "description": "Unique course slug/ID.",
+            "minLength": 1,
+            "title": "Id",
+            "type": "string"
+          },
+          "slug": {
+            "description": "URL-friendly course slug.",
+            "minLength": 1,
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Description",
+            "type": "string"
+          },
+          "difficulty": {
+            "$ref": "#/$defs/DifficultyLevel",
+            "default": "beginner"
+          },
+          "category": {
+            "description": "Top-level curriculum category.",
+            "minLength": 1,
+            "title": "Category",
+            "type": "string"
+          },
+          "estimated_hours": {
+            "description": "Estimated completion time in hours.",
+            "exclusiveMinimum": 0,
+            "title": "Estimated Hours",
+            "type": "number"
+          },
+          "module_count": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Module Count",
+            "type": "integer"
+          },
+          "lesson_count": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Lesson Count",
+            "type": "integer"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "description",
+          "category",
+          "estimated_hours"
+        ],
+        "title": "CourseSummary",
+        "type": "object"
+      },
+      "DifficultyLevel": {
+        "description": "Difficulty rating for courses and lessons.",
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced"
+        ],
+        "title": "DifficultyLevel",
+        "type": "string"
+      }
+    },
+    "description": "Top-level manifest describing available Open ML courses.",
+    "properties": {
+      "schema_version": {
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "courses": {
+        "items": {
+          "$ref": "#/$defs/CourseSummary"
+        },
+        "title": "Courses",
+        "type": "array"
+      }
+    },
+    "title": "CurriculumManifest",
+    "type": "object"
+  }
+}

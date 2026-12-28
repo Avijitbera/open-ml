@@ -1,0 +1,19 @@
+{
+  "name": "@open-ml/shared-types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript types and JSON Schemas generated from Python Pydantic schemas.",
+  "license": "Apache-2.0",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./json-schema/*": "./json-schema/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "cd ../../schemas && uv run openml-export-schemas"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

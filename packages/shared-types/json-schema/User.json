@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "UserRole": {
+      "description": "Role assigned to an Open ML account.",
+      "enum": [
+        "learner",
+        "educator",
+        "admin"
+      ],
+      "title": "UserRole",
+      "type": "string"
+    }
+  },
+  "description": "Public representation of an authenticated user.",
+  "properties": {
+    "id": {
+      "description": "Unique user identifier (UUID).",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "description": "Display name.",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "email": {
+      "description": "Primary email address.",
+      "format": "email",
+      "title": "Email",
+      "type": "string"
+    },
+    "role": {
+      "$ref": "#/$defs/UserRole",
+      "default": "learner",
+      "description": "Account role."
+    },
+    "is_active": {
+      "default": true,
+      "description": "Whether the account is active.",
+      "title": "Is Active",
+      "type": "boolean"
+    },
+    "created_at": {
+      "description": "Account creation timestamp (UTC).",
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Last account update timestamp (UTC).",
+      "title": "Updated At"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "email",
+    "created_at"
+  ],
+  "title": "User",
+  "type": "object"
+}

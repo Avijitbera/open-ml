@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "DifficultyLevel": {
+      "description": "Difficulty rating for courses and lessons.",
+      "enum": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "title": "DifficultyLevel",
+      "type": "string"
+    }
+  },
+  "description": "Course card metadata used in the course catalog.",
+  "properties": {
+    "id": {
+      "description": "Unique course slug/ID.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "slug": {
+      "description": "URL-friendly course slug.",
+      "minLength": 1,
+      "title": "Slug",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "difficulty": {
+      "$ref": "#/$defs/DifficultyLevel",
+      "default": "beginner"
+    },
+    "category": {
+      "description": "Top-level curriculum category.",
+      "minLength": 1,
+      "title": "Category",
+      "type": "string"
+    },
+    "estimated_hours": {
+      "description": "Estimated completion time in hours.",
+      "exclusiveMinimum": 0,
+      "title": "Estimated Hours",
+      "type": "number"
+    },
+    "module_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Module Count",
+      "type": "integer"
+    },
+    "lesson_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Lesson Count",
+      "type": "integer"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "description",
+    "category",
+    "estimated_hours"
+  ],
+  "title": "CourseSummary",
+  "type": "object"
+}

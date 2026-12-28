@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "LessonSummary": {
+      "description": "Lightweight lesson metadata used in navigation and manifests.",
+      "properties": {
+        "id": {
+          "description": "Unique lesson slug/ID.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/LessonType",
+          "default": "concept"
+        },
+        "order": {
+          "description": "Display order within the module.",
+          "minimum": 0,
+          "title": "Order",
+          "type": "integer"
+        },
+        "estimated_minutes": {
+          "description": "Estimated reading/activity time.",
+          "exclusiveMinimum": 0,
+          "title": "Estimated Minutes",
+          "type": "integer"
+        },
+        "xp_reward": {
+          "default": 25,
+          "description": "XP earned on completion.",
+          "minimum": 0,
+          "title": "Xp Reward",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "order",
+        "estimated_minutes"
+      ],
+      "title": "LessonSummary",
+      "type": "object"
+    },
+    "LessonType": {
+      "description": "Kind of learning unit inside a module.",
+      "enum": [
+        "concept",
+        "experiment",
+        "quiz",
+        "challenge"
+      ],
+      "title": "LessonType",
+      "type": "string"
+    }
+  },
+  "description": "A grouped set of lessons within a course.",
+  "properties": {
+    "id": {
+      "description": "Unique module slug/ID.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 500,
+      "title": "Description",
+      "type": "string"
+    },
+    "order": {
+      "description": "Display order within the course.",
+      "minimum": 0,
+      "title": "Order",
+      "type": "integer"
+    },
+    "lessons": {
+      "items": {
+        "$ref": "#/$defs/LessonSummary"
+      },
+      "title": "Lessons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "order"
+  ],
+  "title": "Module",
+  "type": "object"
+}

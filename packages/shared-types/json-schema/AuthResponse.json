@@ -1,0 +1,132 @@
+{
+  "$defs": {
+    "TokenResponse": {
+      "description": "Access/refresh token pair returned by auth endpoints.",
+      "properties": {
+        "access_token": {
+          "description": "Short-lived bearer access token.",
+          "title": "Access Token",
+          "type": "string"
+        },
+        "refresh_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Refresh token if issued.",
+          "title": "Refresh Token"
+        },
+        "token_type": {
+          "default": "bearer",
+          "description": "Token scheme.",
+          "title": "Token Type",
+          "type": "string"
+        },
+        "expires_in": {
+          "description": "Access token lifetime in seconds.",
+          "exclusiveMinimum": 0,
+          "title": "Expires In",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "access_token",
+        "expires_in"
+      ],
+      "title": "TokenResponse",
+      "type": "object"
+    },
+    "User": {
+      "description": "Public representation of an authenticated user.",
+      "properties": {
+        "id": {
+          "description": "Unique user identifier (UUID).",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name.",
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "email": {
+          "description": "Primary email address.",
+          "format": "email",
+          "title": "Email",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/UserRole",
+          "default": "learner",
+          "description": "Account role."
+        },
+        "is_active": {
+          "default": true,
+          "description": "Whether the account is active.",
+          "title": "Is Active",
+          "type": "boolean"
+        },
+        "created_at": {
+          "description": "Account creation timestamp (UTC).",
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last account update timestamp (UTC).",
+          "title": "Updated At"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "created_at"
+      ],
+      "title": "User",
+      "type": "object"
+    },
+    "UserRole": {
+      "description": "Role assigned to an Open ML account.",
+      "enum": [
+        "learner",
+        "educator",
+        "admin"
+      ],
+      "title": "UserRole",
+      "type": "string"
+    }
+  },
+  "description": "Combined user profile and token response for login/register.",
+  "properties": {
+    "user": {
+      "$ref": "#/$defs/User"
+    },
+    "tokens": {
+      "$ref": "#/$defs/TokenResponse"
+    }
+  },
+  "required": [
+    "user",
+    "tokens"
+  ],
+  "title": "AuthResponse",
+  "type": "object"
+}

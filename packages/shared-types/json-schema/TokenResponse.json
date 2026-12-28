@@ -1,0 +1,41 @@
+{
+  "description": "Access/refresh token pair returned by auth endpoints.",
+  "properties": {
+    "access_token": {
+      "description": "Short-lived bearer access token.",
+      "title": "Access Token",
+      "type": "string"
+    },
+    "refresh_token": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Refresh token if issued.",
+      "title": "Refresh Token"
+    },
+    "token_type": {
+      "default": "bearer",
+      "description": "Token scheme.",
+      "title": "Token Type",
+      "type": "string"
+    },
+    "expires_in": {
+      "description": "Access token lifetime in seconds.",
+      "exclusiveMinimum": 0,
+      "title": "Expires In",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "access_token",
+    "expires_in"
+  ],
+  "title": "TokenResponse",
+  "type": "object"
+}

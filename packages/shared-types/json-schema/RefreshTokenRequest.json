@@ -1,0 +1,17 @@
+{
+  "additionalProperties": false,
+  "description": "Payload for POST /auth/refresh.",
+  "properties": {
+    "refresh_token": {
+      "description": "Valid refresh token.",
+      "minLength": 1,
+      "title": "Refresh Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "refresh_token"
+  ],
+  "title": "RefreshTokenRequest",
+  "type": "object"
+}

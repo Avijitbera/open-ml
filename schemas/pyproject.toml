@@ -1,0 +1,33 @@
+[project]
+name = "openml-schemas"
+version = "0.1.0"
+description = "Shared Pydantic schemas for Open ML (single source of truth)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "pydantic[email]>=2.10.0",
+]
+
+[project.scripts]
+openml-export-schemas = "openml_schemas.export:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
