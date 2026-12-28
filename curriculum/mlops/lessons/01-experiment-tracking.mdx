@@ -1,0 +1,12 @@
+# Experiment Tracking & Versioning
+
+A model you cannot reproduce is hard to trust or debug. Every training run should record:
+
+- **Dataset version** or checksum
+- **Code commit** and random seed
+- **Hyperparameters** (learning rate, epochs, batch size)
+- **Evaluation metrics** and exported artifact reference
+
+## Key Takeaway
+
+Log metadata automatically as part of every training job — never rely on memory or file names like `final_model_v2_really_final.pt`.

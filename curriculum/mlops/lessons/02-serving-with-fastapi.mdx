@@ -1,0 +1,22 @@
+# Serving Models with FastAPI
+
+Once a model is exported, wrapping it in a validated **FastAPI** endpoint makes it usable by web apps, mobile apps, and internal tools.
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class PredictRequest(BaseModel):
+    features: list[float]
+
+@app.post("/predict")
+def predict(req: PredictRequest) -> dict[str, float]:
+    score = sum(req.features) * 0.1
+    return {"prediction": score}
+```
+
+## Key Takeaway
+
+Always validate incoming feature schemas, set latency timeouts, and keep a `/health` endpoint for orchestration.

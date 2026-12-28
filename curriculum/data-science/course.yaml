@@ -1,0 +1,50 @@
+schema_version: "1.0"
+id: data-science
+slug: data-science
+title: Data Science & Feature Engineering
+description: >-
+  Learn how to inspect real-world datasets, handle missing values, scale and
+  encode features, and prepare clean inputs for machine learning models.
+difficulty: beginner
+category: data-science
+estimated_hours: 2.0
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - ml-foundations
+tags:
+  - pandas
+  - preprocessing
+  - eda
+modules:
+  - id: data-cleaning
+    title: Data Cleaning & Preparation
+    description: Turn messy raw tables into reliable training datasets.
+    order: 0
+    lessons:
+      - id: cleaning-missing-data
+        title: Cleaning & Handling Missing Data
+        type: concept
+        order: 0
+        estimated_minutes: 12
+        xp_reward: 30
+        content_path: data-science/lessons/01-cleaning-missing-data.mdx
+      - id: feature-scaling-encoding
+        title: Feature Scaling & Encoding
+        type: concept
+        order: 1
+        estimated_minutes: 15
+        xp_reward: 35
+        content_path: data-science/lessons/02-feature-scaling-encoding.mdx
+  - id: exploratory-analysis
+    title: Exploratory Analysis
+    description: Spot distributions, outliers, and correlations before modeling.
+    order: 1
+    lessons:
+      - id: eda-fundamentals
+        title: Exploratory Data Analysis (EDA)
+        type: concept
+        order: 0
+        estimated_minutes: 14
+        xp_reward: 35
+        content_path: data-science/lessons/03-eda-fundamentals.mdx

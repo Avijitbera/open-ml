@@ -33,6 +33,10 @@ class LessonSummary(OpenMLBaseModel):
     order: int = Field(..., ge=0, description="Display order within the module.")
     estimated_minutes: int = Field(..., gt=0, description="Estimated reading/activity time.")
     xp_reward: int = Field(default=25, ge=0, description="XP earned on completion.")
+    content_path: str | None = Field(
+        default=None,
+        description="Optional path relative to curriculum/ pointing to the MDX lesson file.",
+    )
 
 
 class Lesson(LessonSummary):
@@ -41,7 +45,7 @@ class Lesson(LessonSummary):
     course_id: str = Field(..., min_length=1)
     module_id: str = Field(..., min_length=1)
     summary: str = Field(default="", max_length=500)
-    content_path: str = Field(..., min_length=1, description="Relative path to the MDX file.")
+    content_path: str = Field(..., min_length=1, description="Relative path to the MDX file.")  # type: ignore[assignment]
     prerequisites: list[str] = Field(default_factory=list, description="Required lesson IDs.")
     tags: list[str] = Field(default_factory=list)
 

@@ -1,0 +1,21 @@
+# Probability & Distributions
+
+Machine learning deals with noisy, uncertain data. Probability gives us a formal language to measure confidence.
+
+## Conditional Probability & Bayes' Rule
+
+Bayes' rule describes how to update our belief in a hypothesis $A$ after observing evidence $B$:
+
+$$
+P(A \mid B) = \frac{P(B \mid A) \, P(A)}{P(B)}
+$$
+
+## Common Distributions in ML
+
+- **Bernoulli:** Binary outcomes (e.g., spam vs. not spam).
+- **Gaussian (Normal):** Bell-shaped continuous values, often used for noise and weight initialization.
+- **Categorical:** Multiclass probabilities produced by a softmax layer.
+
+## Key Takeaway
+
+Instead of outputting a single rigid guess, well-calibrated ML models output **probabilities** that reflect uncertainty.

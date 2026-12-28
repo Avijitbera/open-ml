@@ -66,7 +66,7 @@ def test_curriculum_schemas() -> None:
         estimated_minutes=10,
     )
     lesson = Lesson(
-        **lesson_summary.model_dump(),
+        **lesson_summary.model_dump(exclude={"content_path"}),
         course_id="ml-foundations",
         module_id="getting-started",
         content_path="curriculum/foundations/intro-ml.mdx",

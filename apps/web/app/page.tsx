@@ -140,9 +140,16 @@ export default function LandingPage() {
 
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               {isSignedIn ? (
-                <div className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
-                  Welcome back, {user?.name} — Learner Mode workspace coming next in M1.
-                </div>
+                <Link
+                  href="/dashboard"
+                  className={cn(
+                    buttonVariants({ size: "lg" }),
+                    "h-11 bg-indigo-600 px-6 text-white hover:bg-indigo-500"
+                  )}
+                >
+                  Go to Dashboard
+                  <ArrowRight className="size-4" />
+                </Link>
               ) : (
                 <>
                   <Link
@@ -279,13 +286,13 @@ export default function LandingPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href={isSignedIn ? "/" : "/signup"}
+                href={isSignedIn ? "/dashboard" : "/signup"}
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "h-11 bg-white px-6 text-slate-900 hover:bg-slate-100"
                 )}
               >
-                {isSignedIn ? "You're signed in" : "Create Free Account"}
+                {isSignedIn ? "Open Dashboard" : "Create Free Account"}
                 <ArrowRight className="size-4" />
               </Link>
               <a

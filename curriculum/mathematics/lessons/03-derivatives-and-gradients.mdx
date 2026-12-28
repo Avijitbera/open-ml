@@ -1,0 +1,29 @@
+# Derivatives & Gradient Descent
+
+A **derivative** tells us the slope of a function at a point — how fast the loss changes when we nudge a parameter slightly.
+
+## The Update Rule
+
+For a loss function $L(\theta)$ and learning rate $\alpha$:
+
+$$
+\theta_{\text{new}} = \theta - \alpha \frac{\partial L}{\partial \theta}
+$$
+
+- If the slope is **positive**, increasing $\theta$ raises the loss, so we step **left**.
+- If the slope is **negative**, increasing $\theta$ lowers the loss, so we step **right**.
+
+## Choosing the Learning Rate
+
+```python
+w = 0.0
+lr = 0.05
+for step in range(20):
+    grad = 2 * (w - 3.0)  # derivative of (w - 3)^2
+    w -= lr * grad
+print(f"Learned w = {w:.4f}")
+```
+
+## Key Takeaway
+
+Too small an $\alpha$ makes training slow; too large makes the loss overshoot and diverge.

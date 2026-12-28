@@ -20,11 +20,19 @@ from openml_schemas.curriculum import (
     LessonType,
     Module,
 )
+from openml_schemas.progress import (
+    CompleteLessonRequest,
+    CompleteLessonResponse,
+    UserProgressResponse,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
     "AuthResponse",
+    "CompleteLessonRequest",
+    "CompleteLessonResponse",
     "Course",
+    "UserProgressResponse",
     "CourseSummary",
     "CurriculumManifest",
     "DifficultyLevel",

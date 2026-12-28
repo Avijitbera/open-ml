@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: mlops-basics
+slug: mlops-basics
+title: MLOps & Model Deployment
+description: >-
+  Ship reliable ML systems with reproducible experiment tracking, FastAPI
+  inference endpoints, and production data drift monitoring.
+difficulty: intermediate
+category: mlops
+estimated_hours: 2.0
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - ml-foundations
+tags:
+  - mlops
+  - deployment
+  - fastapi
+  - monitoring
+modules:
+  - id: reproducibility
+    title: Reproducibility & Serving
+    description: Track experiments cleanly and expose models over HTTP.
+    order: 0
+    lessons:
+      - id: experiment-tracking
+        title: Experiment Tracking & Versioning
+        type: concept
+        order: 0
+        estimated_minutes: 12
+        xp_reward: 35
+        content_path: mlops/lessons/01-experiment-tracking.mdx
+      - id: serving-with-fastapi
+        title: Serving Models with FastAPI
+        type: concept
+        order: 1
+        estimated_minutes: 15
+        xp_reward: 40
+        content_path: mlops/lessons/02-serving-with-fastapi.mdx
+  - id: production-monitoring
+    title: Production Reliability
+    description: Detect when real-world data shifts away from training data.
+    order: 1
+    lessons:
+      - id: monitoring-drift
+        title: Monitoring Drift in Production
+        type: concept
+        order: 0
+        estimated_minutes: 14
+        xp_reward: 40
+        content_path: mlops/lessons/03-monitoring-drift.mdx

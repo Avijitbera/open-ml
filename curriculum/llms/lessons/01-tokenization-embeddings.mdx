@@ -1,0 +1,13 @@
+# Tokenization & Word Embeddings
+
+Language models cannot read raw strings. First, a **tokenizer** splits text into subword units (tokens), each mapped to an integer ID and a learned dense vector (**embedding**).
+
+## Why Subword Tokenization?
+
+- Handles rare and unseen words by splitting them into familiar pieces.
+- Keeps vocabulary sizes manageable (typically 32k–128k tokens).
+- Common algorithms: **BPE** (Byte-Pair Encoding), **WordPiece**, and **SentencePiece**.
+
+## Key Takeaway
+
+Words with similar meanings end up close together in embedding space, enabling semantic search and reasoning.

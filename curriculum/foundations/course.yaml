@@ -1,0 +1,49 @@
+schema_version: "1.0"
+id: ml-foundations
+slug: ml-foundations
+title: Machine Learning Foundations
+description: >-
+  Build strong intuition for what machine learning is, how models learn from
+  data, and how core supervised and unsupervised algorithms work.
+difficulty: beginner
+category: foundations
+estimated_hours: 1.5
+module_count: 2
+lesson_count: 3
+prerequisites: []
+tags:
+  - beginner
+  - foundations
+  - concepts
+modules:
+  - id: getting-started
+    title: Getting Started with AI & ML
+    description: Understand the big picture and how ML differs from traditional programming.
+    order: 0
+    lessons:
+      - id: what-is-ml
+        title: What is Machine Learning?
+        type: concept
+        order: 0
+        estimated_minutes: 10
+        xp_reward: 25
+        content_path: foundations/lessons/01-what-is-ml.mdx
+      - id: supervised-vs-unsupervised
+        title: Supervised vs Unsupervised Learning
+        type: concept
+        order: 1
+        estimated_minutes: 12
+        xp_reward: 30
+        content_path: foundations/lessons/02-supervised-vs-unsupervised.mdx
+  - id: core-concepts
+    title: Core Intuition
+    description: Your first mathematical view of how a model fits data.
+    order: 1
+    lessons:
+      - id: linear-regression-intuition
+        title: Linear Regression Intuition
+        type: concept
+        order: 0
+        estimated_minutes: 15
+        xp_reward: 40
+        content_path: foundations/lessons/03-linear-regression-intuition.mdx

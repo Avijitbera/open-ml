@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: neural-networks
+slug: neural-networks
+title: Neural Networks & Deep Learning
+description: >-
+  Learn how neurons, activation functions, backpropagation, and modern
+  architectures power computer vision, NLP, and large language models.
+difficulty: intermediate
+category: deep-learning
+estimated_hours: 2.5
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - ml-foundations
+  - math-for-ml
+tags:
+  - deep-learning
+  - neural-networks
+  - pytorch
+modules:
+  - id: building-blocks
+    title: Neural Network Building Blocks
+    description: How single neurons combine with nonlinear activations.
+    order: 0
+    lessons:
+      - id: perceptrons-and-activations
+        title: Perceptrons & Activation Functions
+        type: concept
+        order: 0
+        estimated_minutes: 15
+        xp_reward: 40
+        content_path: deep-learning/lessons/01-perceptrons-and-activations.mdx
+      - id: backpropagation-intuition
+        title: Backpropagation Intuition
+        type: concept
+        order: 1
+        estimated_minutes: 18
+        xp_reward: 45
+        content_path: deep-learning/lessons/02-backpropagation-intuition.mdx
+  - id: modern-architectures
+    title: Modern Architectures
+    description: Survey CNNs, RNNs, and Transformers powering modern AI.
+    order: 1
+    lessons:
+      - id: cnns-and-transformers
+        title: CNNs & Transformers Overview
+        type: concept
+        order: 0
+        estimated_minutes: 20
+        xp_reward: 50
+        content_path: deep-learning/lessons/03-cnns-and-transformers.mdx

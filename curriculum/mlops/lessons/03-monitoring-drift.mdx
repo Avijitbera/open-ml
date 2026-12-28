@@ -1,0 +1,14 @@
+# Monitoring Drift in Production
+
+Models degrade silently when real-world data changes after deployment.
+
+## Two Types of Drift
+
+| Type | What Changed | Example |
+|---|---|---|
+| **Data drift** | Input distribution $P(X)$ | Younger users suddenly dominate traffic |
+| **Concept drift** | Relationship $P(y \mid X)$ | Inflation shifts typical house prices |
+
+## Key Takeaway
+
+Monitor input feature distributions, prediction confidence, and delayed ground-truth metrics — and set clear retraining triggers.

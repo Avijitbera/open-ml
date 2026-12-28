@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: llms-and-nlp
+slug: llms-and-nlp
+title: NLP & Large Language Models
+description: >-
+  Understand how modern language models tokenize text, compute self-attention,
+  and adapt efficiently using LoRA and QLoRA fine-tuning.
+difficulty: advanced
+category: llms
+estimated_hours: 3.0
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - neural-networks
+tags:
+  - nlp
+  - transformers
+  - llms
+  - lora
+modules:
+  - id: llm-foundations
+    title: Language Representation
+    description: How raw text becomes dense vectors inside a Transformer.
+    order: 0
+    lessons:
+      - id: tokenization-embeddings
+        title: Tokenization & Word Embeddings
+        type: concept
+        order: 0
+        estimated_minutes: 16
+        xp_reward: 45
+        content_path: llms/lessons/01-tokenization-embeddings.mdx
+      - id: self-attention-blocks
+        title: Self-Attention & Transformer Blocks
+        type: concept
+        order: 1
+        estimated_minutes: 20
+        xp_reward: 50
+        content_path: llms/lessons/02-self-attention-blocks.mdx
+  - id: adaptation
+    title: Efficient Fine-Tuning
+    description: Adapt open-source LLMs on modest consumer GPUs.
+    order: 1
+    lessons:
+      - id: lora-qlora
+        title: Fine-Tuning with LoRA & QLoRA
+        type: concept
+        order: 0
+        estimated_minutes: 18
+        xp_reward: 50
+        content_path: llms/lessons/03-lora-qlora.mdx

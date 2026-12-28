@@ -1,0 +1,43 @@
+{
+  "description": "Current authenticated learner's progress and gamification summary.",
+  "properties": {
+    "total_xp": {
+      "default": 0,
+      "description": "Total accumulated XP.",
+      "minimum": 0,
+      "title": "Total Xp",
+      "type": "integer"
+    },
+    "current_level": {
+      "default": 1,
+      "description": "Current learner level.",
+      "minimum": 1,
+      "title": "Current Level",
+      "type": "integer"
+    },
+    "current_streak": {
+      "default": 0,
+      "description": "Current daily streak.",
+      "minimum": 0,
+      "title": "Current Streak",
+      "type": "integer"
+    },
+    "longest_streak": {
+      "default": 0,
+      "description": "Longest achieved daily streak.",
+      "minimum": 0,
+      "title": "Longest Streak",
+      "type": "integer"
+    },
+    "completed_lessons": {
+      "description": "Completed lesson keys formatted as '<course_slug>:<lesson_slug>'.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Completed Lessons",
+      "type": "array"
+    }
+  },
+  "title": "UserProgressResponse",
+  "type": "object"
+}

@@ -49,6 +49,12 @@
       "title": "Xp Reward",
       "type": "integer"
     },
+    "content_path": {
+      "description": "Relative path to the MDX file.",
+      "minLength": 1,
+      "title": "Content Path",
+      "type": "string"
+    },
     "course_id": {
       "minLength": 1,
       "title": "Course Id",
@@ -63,12 +69,6 @@
       "default": "",
       "maxLength": 500,
       "title": "Summary",
-      "type": "string"
-    },
-    "content_path": {
-      "description": "Relative path to the MDX file.",
-      "minLength": 1,
-      "title": "Content Path",
       "type": "string"
     },
     "prerequisites": {
@@ -92,9 +92,9 @@
     "title",
     "order",
     "estimated_minutes",
+    "content_path",
     "course_id",
-    "module_id",
-    "content_path"
+    "module_id"
   ],
   "title": "Lesson",
   "type": "object"

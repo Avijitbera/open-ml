@@ -1,0 +1,23 @@
+# CNNs & Transformers Overview
+
+Different data modalities benefit from different inductive biases in neural network design.
+
+## Architecture Comparison
+
+| Architecture | Best For | Core Idea |
+|---|---|---|
+| MLP | Tabular data | Dense layers connecting every neuron |
+| CNN | Images & video | Sliding filters detecting local spatial features |
+| Transformer | Text, audio, multimodal | Self-attention weighing relationships across all tokens |
+
+## Self-Attention in One Equation
+
+Transformers compare **Queries ($Q$)**, **Keys ($K$)**, and **Values ($V$)**:
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+$$
+
+## Key Takeaway
+
+Transformers power modern large language models (LLMs) because self-attention captures long-range context in parallel.

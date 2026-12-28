@@ -1,0 +1,21 @@
+# Precision, Recall & F1 Score
+
+Accuracy can be misleading on **imbalanced datasets**. If only 1% of transactions are fraudulent, predicting "not fraud" every time gives 99% accuracy while catching zero fraud!
+
+## Key Classification Metrics
+
+$$
+\text{Precision} = \frac{TP}{TP + FP}, \qquad \text{Recall} = \frac{TP}{TP + FN}
+$$
+
+- **Precision:** When the model predicts positive, how often is it right?
+- **Recall:** Of all real positives, how many did the model find?
+- **F1 Score:** Harmonic mean balancing precision and recall:
+
+$$
+F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+## Key Takeaway
+
+Choose the metric that matches the real-world cost of false positives versus false negatives.

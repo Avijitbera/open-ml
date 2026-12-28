@@ -1,0 +1,25 @@
+# Cleaning & Handling Missing Data
+
+Real-world datasets almost always contain missing cells, duplicate rows, or inconsistent formatting. Models cannot learn reliably until you address them.
+
+## Common Strategies
+
+| Strategy | When to Use | Risk |
+|---|---|---|
+| Drop rows | Very few missing values (< 2%) | Loses useful data |
+| Mean / median imputation | Numeric features | Shrinks variance |
+| Mode / `"Unknown"` | Categorical features | May mask missingness signal |
+
+## Quick Example in Pandas
+
+```python
+import pandas as pd
+
+df = pd.read_csv("housing.csv")
+df["bedrooms"] = df["bedrooms"].fillna(df["bedrooms"].median())
+df = df.drop_duplicates()
+```
+
+## Key Takeaway
+
+Always **fit** imputation statistics on the training split only — never peek at the test set, or you introduce data leakage.

@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: math-for-ml
+slug: math-for-ml
+title: Mathematics for Machine Learning
+description: >-
+  Master the essential linear algebra, probability, and calculus intuition
+  behind modern machine learning algorithms and optimization.
+difficulty: intermediate
+category: mathematics
+estimated_hours: 2.0
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - ml-foundations
+tags:
+  - math
+  - linear-algebra
+  - calculus
+  - probability
+modules:
+  - id: linear-algebra-prob
+    title: Linear Algebra & Probability
+    description: Represent datasets as tensors and reason under uncertainty.
+    order: 0
+    lessons:
+      - id: vectors-and-matrices
+        title: Vectors, Matrices & Dot Products
+        type: concept
+        order: 0
+        estimated_minutes: 15
+        xp_reward: 35
+        content_path: mathematics/lessons/01-vectors-and-matrices.mdx
+      - id: probability-basics
+        title: Probability & Distributions
+        type: concept
+        order: 1
+        estimated_minutes: 14
+        xp_reward: 35
+        content_path: mathematics/lessons/02-probability-basics.mdx
+  - id: optimization-calculus
+    title: Calculus for Optimization
+    description: See how derivatives tell a model which direction reduces error.
+    order: 1
+    lessons:
+      - id: derivatives-and-gradients
+        title: Derivatives & Gradient Descent
+        type: concept
+        order: 0
+        estimated_minutes: 18
+        xp_reward: 45
+        content_path: mathematics/lessons/03-derivatives-and-gradients.mdx

@@ -1,0 +1,26 @@
+# Backpropagation Intuition
+
+**Backpropagation** is simply the calculus **chain rule** applied backwards from the loss to every weight in a neural network.
+
+## The Two-Pass Training Loop
+
+1. **Forward pass:** Feed inputs through each layer to compute predictions and the loss $L$.
+2. **Backward pass:** Compute how much each weight contributed to $L$:
+
+$$
+\frac{\partial L}{\partial w} = \frac{\partial L}{\partial \hat{y}} \cdot \frac{\partial \hat{y}}{\partial w}
+$$
+
+3. **Optimizer step:** Nudge every weight opposite its gradient.
+
+```python
+# PyTorch training step pattern
+loss = criterion(model(x), y)
+optimizer.zero_grad()
+loss.backward()   # backpropagation
+optimizer.step()  # parameter update
+```
+
+## Key Takeaway
+
+Automatic differentiation frameworks like PyTorch automate the backward pass so you can focus on designing architectures and data pipelines.

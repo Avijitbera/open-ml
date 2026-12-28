@@ -1,0 +1,21 @@
+# Perceptrons & Activation Functions
+
+A single artificial neuron computes a weighted sum of its inputs and passes the result through a **nonlinear activation function** $\sigma$:
+
+$$
+a = \sigma(\mathbf{w} \cdot \mathbf{x} + b)
+$$
+
+## Why Nonlinearity Matters
+
+Without an activation function, stacking multiple linear layers collapses into a single linear equation. Nonlinearities let networks learn curves, edges, and complex patterns.
+
+| Activation | Formula | Typical Use |
+|---|---|---|
+| ReLU | $\max(0, z)$ | Hidden layers |
+| Sigmoid | $\frac{1}{1 + e^{-z}}$ | Binary output probabilities |
+| Softmax | $\frac{e^{z_i}}{\sum_j e^{z_j}}$ | Multiclass output probabilities |
+
+## Key Takeaway
+
+Depth + nonlinearity = the ability to approximate highly complex real-world functions.

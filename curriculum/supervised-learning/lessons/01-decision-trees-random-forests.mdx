@@ -1,0 +1,17 @@
+# Decision Trees & Random Forests
+
+A **decision tree** makes predictions by asking a sequence of simple if/else threshold questions on your features.
+
+## Why Random Forests Work Better
+
+A single deep tree easily memorizes training noise (**overfitting**). A **Random Forest** trains many diverse trees on bootstrapped subsets of rows and features, then averages their predictions.
+
+| Property | Single Tree | Random Forest |
+|---|---|---|
+| Interpretability | Very high | Moderate |
+| Overfitting risk | High | Much lower |
+| Feature scaling needed? | No | No |
+
+## Key Takeaway
+
+Random forests are one of the strongest, fastest baseline models for structured tabular datasets.

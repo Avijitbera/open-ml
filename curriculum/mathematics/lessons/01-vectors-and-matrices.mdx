@@ -1,0 +1,32 @@
+# Vectors, Matrices & Dot Products
+
+Every dataset in machine learning is represented numerically as **vectors** and **matrices**.
+
+## Core Objects
+
+| Object | Shape | Example |
+|---|---|---|
+| Scalar | `()` | Learning rate $\alpha = 0.01$ |
+| Vector | `(n,)` | One house: `[1600, 3, 2]` |
+| Matrix | `(m, n)` | Dataset of $m$ houses and $n$ features |
+
+## The Dot Product
+
+A linear model multiplies each input feature $x_i$ by a weight $w_i$ and sums the result:
+
+$$
+\mathbf{w} \cdot \mathbf{x} = \sum_{i=1}^{n} w_i x_i
+$$
+
+```python
+import numpy as np
+
+x = np.array([1600, 3, 2])
+w = np.array([0.18, 12.0, 5.0])
+prediction = np.dot(w, x)
+print(prediction)
+```
+
+## Key Takeaway
+
+Matrix multiplication lets modern CPUs and GPUs compute predictions for thousands of examples in parallel.

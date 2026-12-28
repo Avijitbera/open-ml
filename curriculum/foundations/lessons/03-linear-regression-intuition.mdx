@@ -1,0 +1,28 @@
+# Linear Regression Intuition
+
+Linear regression is one of the simplest and most useful supervised learning algorithms. It predicts a continuous value by fitting a straight line through data.
+
+## The Line Equation
+
+$$
+\hat{y} = w x + b
+$$
+
+- **$x$**: the input feature (e.g. house size in square feet)
+- **$\hat{y}$**: the model's prediction (e.g. predicted price)
+- **$w$**: the weight (slope) controlling how steeply the prediction changes with $x$
+- **$b$**: the bias (intercept) shifting the line up or down
+
+## Measuring Error with MSE
+
+To know whether a line is good or bad, we measure its **Mean Squared Error (MSE)** across all $n$ training examples:
+
+$$
+\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (\hat{y}_i - y_i)^2
+$$
+
+Training simply searches for the values of $w$ and $b$ that make the MSE as small as possible.
+
+## Key Takeaway
+
+Nearly every modern deep learning model follows the same loop as linear regression: **predict → measure error → adjust parameters → repeat**.

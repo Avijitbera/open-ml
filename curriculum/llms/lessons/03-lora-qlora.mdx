@@ -1,0 +1,17 @@
+# Fine-Tuning with LoRA & QLoRA
+
+Full fine-tuning of a 7B+ parameter LLM requires massive GPU memory. **LoRA (Low-Rank Adaptation)** freezes the base weights and learns two tiny trainable matrices instead:
+
+$$
+W' = W + B A
+$$
+
+where $A$ and $B$ have rank $r \ll d$, often cutting trainable parameters by **> 95%**.
+
+## QLoRA
+
+**QLoRA** pairs LoRA with **4-bit quantization** of the frozen base model, letting developers fine-tune capable open-source models on a single consumer GPU.
+
+## Key Takeaway
+
+Start with prompting or RAG before fine-tuning; reach for LoRA/QLoRA when you need consistent tone, structure, or specialized domain behavior.

@@ -48,6 +48,19 @@
       "minimum": 0,
       "title": "Xp Reward",
       "type": "integer"
+    },
+    "content_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Optional path relative to curriculum/ pointing to the MDX lesson file.",
+      "title": "Content Path"
     }
   },
   "required": [

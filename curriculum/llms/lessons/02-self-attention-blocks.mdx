@@ -1,0 +1,19 @@
+# Self-Attention & Transformer Blocks
+
+Self-attention lets every token look at every other token in the context window and decide which words matter most for its current representation.
+
+## Scaled Dot-Product Attention
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}}\right) V
+$$
+
+A Transformer block combines:
+
+1. **Multi-head self-attention** (captures multiple relationships in parallel).
+2. **Feed-forward MLP** (transforms each token's representation).
+3. **Residual connections + layer normalization** (keeps deep gradients healthy).
+
+## Key Takeaway
+
+In decoder-only LLMs, a causal mask ensures each token can only attend to previous tokens when predicting the next word.

@@ -371,6 +371,19 @@
         "minimum": 0,
         "title": "Xp Reward",
         "type": "integer"
+      },
+      "content_path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "Optional path relative to curriculum/ pointing to the MDX lesson file.",
+        "title": "Content Path"
       }
     },
     "required": [
@@ -433,6 +446,12 @@
         "title": "Xp Reward",
         "type": "integer"
       },
+      "content_path": {
+        "description": "Relative path to the MDX file.",
+        "minLength": 1,
+        "title": "Content Path",
+        "type": "string"
+      },
       "course_id": {
         "minLength": 1,
         "title": "Course Id",
@@ -447,12 +466,6 @@
         "default": "",
         "maxLength": 500,
         "title": "Summary",
-        "type": "string"
-      },
-      "content_path": {
-        "description": "Relative path to the MDX file.",
-        "minLength": 1,
-        "title": "Content Path",
         "type": "string"
       },
       "prerequisites": {
@@ -476,9 +489,9 @@
       "title",
       "order",
       "estimated_minutes",
+      "content_path",
       "course_id",
-      "module_id",
-      "content_path"
+      "module_id"
     ],
     "title": "Lesson",
     "type": "object"
@@ -522,6 +535,19 @@
             "minimum": 0,
             "title": "Xp Reward",
             "type": "integer"
+          },
+          "content_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional path relative to curriculum/ pointing to the MDX lesson file.",
+            "title": "Content Path"
           }
         },
         "required": [
@@ -722,6 +748,19 @@
             "minimum": 0,
             "title": "Xp Reward",
             "type": "integer"
+          },
+          "content_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional path relative to curriculum/ pointing to the MDX lesson file.",
+            "title": "Content Path"
           }
         },
         "required": [
@@ -984,6 +1023,151 @@
       }
     },
     "title": "CurriculumManifest",
+    "type": "object"
+  },
+  "UserProgressResponse": {
+    "description": "Current authenticated learner's progress and gamification summary.",
+    "properties": {
+      "total_xp": {
+        "default": 0,
+        "description": "Total accumulated XP.",
+        "minimum": 0,
+        "title": "Total Xp",
+        "type": "integer"
+      },
+      "current_level": {
+        "default": 1,
+        "description": "Current learner level.",
+        "minimum": 1,
+        "title": "Current Level",
+        "type": "integer"
+      },
+      "current_streak": {
+        "default": 0,
+        "description": "Current daily streak.",
+        "minimum": 0,
+        "title": "Current Streak",
+        "type": "integer"
+      },
+      "longest_streak": {
+        "default": 0,
+        "description": "Longest achieved daily streak.",
+        "minimum": 0,
+        "title": "Longest Streak",
+        "type": "integer"
+      },
+      "completed_lessons": {
+        "description": "Completed lesson keys formatted as '<course_slug>:<lesson_slug>'.",
+        "items": {
+          "type": "string"
+        },
+        "title": "Completed Lessons",
+        "type": "array"
+      }
+    },
+    "title": "UserProgressResponse",
+    "type": "object"
+  },
+  "CompleteLessonRequest": {
+    "additionalProperties": false,
+    "description": "Payload for POST /progress/lessons/complete.",
+    "properties": {
+      "course_id": {
+        "description": "Course ID or slug.",
+        "minLength": 1,
+        "title": "Course Id",
+        "type": "string"
+      },
+      "lesson_id": {
+        "description": "Lesson ID or slug.",
+        "minLength": 1,
+        "title": "Lesson Id",
+        "type": "string"
+      },
+      "time_spent_seconds": {
+        "default": 0,
+        "description": "Optional time spent on the lesson in seconds.",
+        "minimum": 0,
+        "title": "Time Spent Seconds",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "course_id",
+      "lesson_id"
+    ],
+    "title": "CompleteLessonRequest",
+    "type": "object"
+  },
+  "CompleteLessonResponse": {
+    "$defs": {
+      "UserProgressResponse": {
+        "description": "Current authenticated learner's progress and gamification summary.",
+        "properties": {
+          "total_xp": {
+            "default": 0,
+            "description": "Total accumulated XP.",
+            "minimum": 0,
+            "title": "Total Xp",
+            "type": "integer"
+          },
+          "current_level": {
+            "default": 1,
+            "description": "Current learner level.",
+            "minimum": 1,
+            "title": "Current Level",
+            "type": "integer"
+          },
+          "current_streak": {
+            "default": 0,
+            "description": "Current daily streak.",
+            "minimum": 0,
+            "title": "Current Streak",
+            "type": "integer"
+          },
+          "longest_streak": {
+            "default": 0,
+            "description": "Longest achieved daily streak.",
+            "minimum": 0,
+            "title": "Longest Streak",
+            "type": "integer"
+          },
+          "completed_lessons": {
+            "description": "Completed lesson keys formatted as '<course_slug>:<lesson_slug>'.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Completed Lessons",
+            "type": "array"
+          }
+        },
+        "title": "UserProgressResponse",
+        "type": "object"
+      }
+    },
+    "description": "Result of completing a lesson (idempotent XP award).",
+    "properties": {
+      "already_completed": {
+        "default": false,
+        "description": "True if the lesson was already marked completed.",
+        "title": "Already Completed",
+        "type": "boolean"
+      },
+      "xp_awarded": {
+        "default": 0,
+        "description": "XP awarded by this request.",
+        "minimum": 0,
+        "title": "Xp Awarded",
+        "type": "integer"
+      },
+      "progress": {
+        "$ref": "#/$defs/UserProgressResponse"
+      }
+    },
+    "required": [
+      "progress"
+    ],
+    "title": "CompleteLessonResponse",
     "type": "object"
   }
 }

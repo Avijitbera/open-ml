@@ -1,0 +1,50 @@
+schema_version: "1.0"
+id: supervised-learning
+slug: supervised-learning
+title: Supervised Learning Mastery
+description: >-
+  Go beyond linear models with decision trees, random forests, rigorous
+  evaluation metrics, and L1/L2 regularization techniques.
+difficulty: intermediate
+category: supervised-learning
+estimated_hours: 2.5
+module_count: 2
+lesson_count: 3
+prerequisites:
+  - ml-foundations
+tags:
+  - trees
+  - metrics
+  - regularization
+modules:
+  - id: tree-models
+    title: Tree-Based Models
+    description: Learn nonlinear splits and ensemble averaging.
+    order: 0
+    lessons:
+      - id: decision-trees-random-forests
+        title: Decision Trees & Random Forests
+        type: concept
+        order: 0
+        estimated_minutes: 16
+        xp_reward: 40
+        content_path: supervised-learning/lessons/01-decision-trees-random-forests.mdx
+  - id: generalization
+    title: Evaluation & Generalization
+    description: Measure real performance and prevent overfitting.
+    order: 1
+    lessons:
+      - id: evaluation-metrics
+        title: Precision, Recall & F1 Score
+        type: concept
+        order: 0
+        estimated_minutes: 15
+        xp_reward: 40
+        content_path: supervised-learning/lessons/02-evaluation-metrics.mdx
+      - id: regularization-ridge-lasso
+        title: Regularization (Ridge & Lasso)
+        type: concept
+        order: 1
+        estimated_minutes: 16
+        xp_reward: 45
+        content_path: supervised-learning/lessons/03-regularization-ridge-lasso.mdx

@@ -1,0 +1,16 @@
+# Regularization (Ridge & Lasso)
+
+**Regularization** prevents overfitting by adding a penalty for overly large weights directly to the loss function.
+
+## L2 (Ridge) vs L1 (Lasso)
+
+$$
+L_{\text{Ridge}} = \text{MSE} + \lambda \sum_j w_j^2, \qquad L_{\text{Lasso}} = \text{MSE} + \lambda \sum_j |w_j|
+$$
+
+- **Ridge (L2):** Shrinks weights smoothly toward zero, keeping all features.
+- **Lasso (L1):** Drives less useful weights to exact zero, performing **automatic feature selection**.
+
+## Key Takeaway
+
+Higher $\lambda$ forces simpler models with less variance; cross-validation helps you pick the best value.

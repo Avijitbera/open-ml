@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "description": "Payload for POST /progress/lessons/complete.",
+  "properties": {
+    "course_id": {
+      "description": "Course ID or slug.",
+      "minLength": 1,
+      "title": "Course Id",
+      "type": "string"
+    },
+    "lesson_id": {
+      "description": "Lesson ID or slug.",
+      "minLength": 1,
+      "title": "Lesson Id",
+      "type": "string"
+    },
+    "time_spent_seconds": {
+      "default": 0,
+      "description": "Optional time spent on the lesson in seconds.",
+      "minimum": 0,
+      "title": "Time Spent Seconds",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "course_id",
+    "lesson_id"
+  ],
+  "title": "CompleteLessonRequest",
+  "type": "object"
+}

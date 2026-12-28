@@ -28,6 +28,11 @@ from openml_schemas.curriculum import (
     LessonType,
     Module,
 )
+from openml_schemas.progress import (
+    CompleteLessonRequest,
+    CompleteLessonResponse,
+    UserProgressResponse,
+)
 
 EXPORTED_MODELS: list[type[BaseModel]] = [
     User,
@@ -42,6 +47,9 @@ EXPORTED_MODELS: list[type[BaseModel]] = [
     CourseSummary,
     Course,
     CurriculumManifest,
+    UserProgressResponse,
+    CompleteLessonRequest,
+    CompleteLessonResponse,
 ]
 
 EXPORTED_ENUMS: list[type[StrEnum]] = [

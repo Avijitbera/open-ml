@@ -37,7 +37,7 @@ export default function LoginPage() {
 
   React.useEffect(() => {
     if (hasHydrated && user) {
-      router.replace("/")
+      router.replace("/dashboard")
     }
   }, [hasHydrated, user, router])
 
@@ -45,7 +45,7 @@ export default function LoginPage() {
     event.preventDefault()
     const ok = await login({ email, password })
     if (ok) {
-      router.push("/")
+      router.push("/dashboard")
     }
   }
 
@@ -148,7 +148,7 @@ export default function LoginPage() {
           </p>
           <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground/80">
             <ShieldCheck className="size-3.5" />
-            Local demo auth via Zustand (until FastAPI backend is connected)
+            Secured with Open ML FastAPI authentication
           </p>
         </CardFooter>
       </Card>

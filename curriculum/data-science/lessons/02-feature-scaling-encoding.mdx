@@ -1,0 +1,21 @@
+# Feature Scaling & Encoding
+
+Gradient-based models converge much faster when numeric features share a similar scale, and algorithms require categorical labels to be converted into numbers.
+
+## Standardization (Z-Score)
+
+$$
+x_{\text{scaled}} = \frac{x - \mu}{\sigma}
+$$
+
+- **Standardization:** Centers data at mean $0$ and standard deviation $1$.
+- **Min-Max Scaling:** Compresses values into $[0, 1]$.
+
+## Encoding Categories
+
+- **One-hot encoding:** Creates a binary column per category (best for unordered categories like color or city).
+- **Ordinal encoding:** Maps ordered categories (e.g., `low < medium < high`) to integers.
+
+## Key Takeaway
+
+Scale features before training linear models, logistic regression, SVMs, K-Means, and neural networks.

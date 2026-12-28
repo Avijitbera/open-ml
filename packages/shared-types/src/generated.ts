@@ -85,6 +85,8 @@ export interface LessonSummary {
   estimated_minutes: number;
   /** XP earned on completion. */
   xp_reward?: number;
+  /** Optional path relative to curriculum/ pointing to the MDX lesson file. */
+  content_path?: string | null;
 }
 
 /** Full lesson record including MDX content location and prerequisites. */
@@ -99,11 +101,11 @@ export interface Lesson {
   estimated_minutes: number;
   /** XP earned on completion. */
   xp_reward?: number;
+  /** Relative path to the MDX file. */
+  content_path: string;
   course_id: string;
   module_id: string;
   summary?: string;
-  /** Relative path to the MDX file. */
-  content_path: string;
   /** Required lesson IDs. */
   prerequisites?: string[];
   tags?: string[];
@@ -164,4 +166,37 @@ export interface Course {
 export interface CurriculumManifest {
   schema_version?: string;
   courses?: CourseSummary[];
+}
+
+/** Current authenticated learner's progress and gamification summary. */
+export interface UserProgressResponse {
+  /** Total accumulated XP. */
+  total_xp?: number;
+  /** Current learner level. */
+  current_level?: number;
+  /** Current daily streak. */
+  current_streak?: number;
+  /** Longest achieved daily streak. */
+  longest_streak?: number;
+  /** Completed lesson keys formatted as '<course_slug>:<lesson_slug>'. */
+  completed_lessons?: string[];
+}
+
+/** Payload for POST /progress/lessons/complete. */
+export interface CompleteLessonRequest {
+  /** Course ID or slug. */
+  course_id: string;
+  /** Lesson ID or slug. */
+  lesson_id: string;
+  /** Optional time spent on the lesson in seconds. */
+  time_spent_seconds?: number;
+}
+
+/** Result of completing a lesson (idempotent XP award). */
+export interface CompleteLessonResponse {
+  /** True if the lesson was already marked completed. */
+  already_completed?: boolean;
+  /** XP awarded by this request. */
+  xp_awarded?: number;
+  progress: UserProgressResponse;
 }

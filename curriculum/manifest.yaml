@@ -1,0 +1,110 @@
+schema_version: "1.0"
+courses:
+  - id: ml-foundations
+    slug: ml-foundations
+    title: Machine Learning Foundations
+    description: >-
+      Build strong intuition for what machine learning is, how models learn from
+      data, and how core supervised and unsupervised algorithms work.
+    difficulty: beginner
+    category: foundations
+    estimated_hours: 1.5
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - beginner
+      - foundations
+      - concepts
+  - id: data-science
+    slug: data-science
+    title: Data Science & Feature Engineering
+    description: >-
+      Learn how to inspect real-world datasets, handle missing values, scale and
+      encode features, and prepare clean inputs for machine learning models.
+    difficulty: beginner
+    category: data-science
+    estimated_hours: 2.0
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - pandas
+      - preprocessing
+      - eda
+  - id: math-for-ml
+    slug: math-for-ml
+    title: Mathematics for Machine Learning
+    description: >-
+      Master the essential linear algebra, probability, and calculus intuition
+      behind modern machine learning algorithms and optimization.
+    difficulty: intermediate
+    category: mathematics
+    estimated_hours: 2.0
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - math
+      - linear-algebra
+      - calculus
+      - probability
+  - id: supervised-learning
+    slug: supervised-learning
+    title: Supervised Learning Mastery
+    description: >-
+      Go beyond linear models with decision trees, random forests, rigorous
+      evaluation metrics, and L1/L2 regularization techniques.
+    difficulty: intermediate
+    category: supervised-learning
+    estimated_hours: 2.5
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - trees
+      - metrics
+      - regularization
+  - id: neural-networks
+    slug: neural-networks
+    title: Neural Networks & Deep Learning
+    description: >-
+      Learn how neurons, activation functions, backpropagation, and modern
+      architectures power computer vision, NLP, and large language models.
+    difficulty: intermediate
+    category: deep-learning
+    estimated_hours: 2.5
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - deep-learning
+      - neural-networks
+      - pytorch
+  - id: llms-and-nlp
+    slug: llms-and-nlp
+    title: NLP & Large Language Models
+    description: >-
+      Understand how modern language models tokenize text, compute self-attention,
+      and adapt efficiently using LoRA and QLoRA fine-tuning.
+    difficulty: advanced
+    category: llms
+    estimated_hours: 3.0
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - nlp
+      - transformers
+      - llms
+      - lora
+  - id: mlops-basics
+    slug: mlops-basics
+    title: MLOps & Model Deployment
+    description: >-
+      Ship reliable ML systems with reproducible experiment tracking, FastAPI
+      inference endpoints, and production data drift monitoring.
+    difficulty: intermediate
+    category: mlops
+    estimated_hours: 2.0
+    module_count: 2
+    lesson_count: 3
+    tags:
+      - mlops
+      - deployment
+      - fastapi
+      - monitoring
